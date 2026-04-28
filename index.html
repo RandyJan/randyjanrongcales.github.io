@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Randy Jan Rongcales | Full Stack Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+    }
+
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      background: linear-gradient(to right, #38bdf8, #6366f1);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .typewriter {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #94a3b8;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #1e293b;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Randy Jan Rongcales</h1>
+  <div class="typewriter" id="typewriter"></div>
+
+  <a href="mailto:rongcales14@gmail.com" class="btn">Hire Me</a>
+</header>
+
+<section>
+  <h2>🚀 About Me</h2>
+  <div class="card">
+    <p>
+      Full-stack developer with strong experience in building enterprise systems,
+      microservices, and financial platforms. I specialize in Laravel, Node.js,
+      and modern frontend frameworks like React and Vue.
+      <br><br>
+      I build systems that are not just functional—but scalable, secure, and production-ready.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>💼 Featured Work</h2>
+
+  <div class="card">
+    <h3>IPPMIS System</h3>
+    <p>
+      Nationwide payroll & accounting automation system with digital signatures,
+      TEV workflows, and advanced payroll computation.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>KYC Microservice</h3>
+    <p>
+      Identity verification system integrated with AI for secure onboarding and compliance.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Cash In / Cash Out Service</h3>
+    <p>
+      High-performance remittance microservice with secure API authentication (JWT, OAuth).
+    </p>
+  </div>
+
+</section>
+
+<section>
+  <h2>🧠 Tech Stack</h2>
+  <div class="skills">
+    <span>React</span>
+    <span>Vue</span>
+    <span>Next.js</span>
+    <span>Laravel</span>
+    <span>Node.js</span>
+    <span>Express</span>
+    <span>NestJS</span>
+    <span>MySQL</span>
+    <span>PostgreSQL</span>
+    <span>MongoDB</span>
+    <span>Docker</span>
+    <span>AWS</span>
+    <span>Azure</span>
+  </div>
+</section>
+
+<section>
+  <h2>📈 Experience</h2>
+
+  <div class="card">
+    <h3>Computer Programmer III – DSWD</h3>
+    <p>2025 – Present</p>
+    <p>Building enterprise-level payroll and procurement systems used nationwide.</p>
+  </div>
+
+  <div class="card">
+    <h3>Backend Developer – PETNET</h3>
+    <p>2025</p>
+    <p>Developed microservices and financial integrations.</p>
+  </div>
+
+  <div class="card">
+    <h3>Full Stack Developer – Datalogic</h3>
+    <p>2023 – 2025</p>
+    <p>Worked on POS systems and enterprise APIs.</p>
+  </div>
+
+</section>
+
+<section>
+  <h2>📬 Contact</h2>
+  <div class="card">
+    <p>Email: rongcales14@gmail.com</p>
+    <p>Portfolio: <a href="https://randy-jan-rongcales.vercel.app">View Website</a></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Randy Jan Rongcales — Built with 💻 & coffee
+</footer>
+
+<script>
+  const text = [
+    "Full Stack Developer",
+    "Microservices Engineer",
+    "System Builder",
+    "Problem Solver"
+  ];
+
+  let i = 0;
+  let j = 0;
+  let current = "";
+  let isDeleting = false;
+
+  function type() {
+    current = text[i];
+
+    if (!isDeleting) {
+      document.getElementById("typewriter").innerHTML = current.substring(0, j++);
+      if (j > current.length) {
+        isDeleting = true;
+        setTimeout(type, 1000);
+        return;
+      }
+    } else {
+      document.getElementById("typewriter").innerHTML = current.substring(0, j--);
+      if (j === 0) {
+        isDeleting = false;
+        i = (i + 1) % text.length;
+      }
+    }
+
+    setTimeout(type, isDeleting ? 50 : 100);
+  }
+
+  type();
+</script>
+
+</body>
+</html>
